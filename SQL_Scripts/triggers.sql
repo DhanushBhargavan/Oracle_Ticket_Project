@@ -1,0 +1,54 @@
+### USERS
+CREATE OR REPLACE TRIGGER users_bi
+BEFORE INSERT ON users
+FOR EACH ROW
+BEGIN
+  IF :NEW.user_id IS NULL THEN
+    SELECT users_seq.NEXTVAL INTO :NEW.user_id FROM dual;
+  END IF;
+END;
+/
+
+### SUPPORT_TEAMS
+CREATE OR REPLACE TRIGGER teams_bi
+BEFORE INSERT ON support_teams
+FOR EACH ROW
+BEGIN
+  IF :NEW.team_id IS NULL THEN
+    SELECT teams_seq.NEXTVAL INTO :NEW.team_id FROM dual;
+  END IF;
+END;
+/
+
+### TICKETS
+CREATE OR REPLACE TRIGGER tickets_bi
+BEFORE INSERT ON tickets
+FOR EACH ROW
+BEGIN
+  IF :NEW.ticket_id IS NULL THEN
+    SELECT tickets_seq.NEXTVAL INTO :NEW.ticket_id FROM dual;
+  END IF;
+END;
+/
+
+### TICKET_UPDATES
+CREATE OR REPLACE TRIGGER updates_bi
+BEFORE INSERT ON ticket_updates
+FOR EACH ROW
+BEGIN
+  IF :NEW.update_id IS NULL THEN
+    SELECT updates_seq.NEXTVAL INTO :NEW.update_id FROM dual;
+  END IF;
+END;
+/
+
+### SLA_TRACKING
+CREATE OR REPLACE TRIGGER sla_bi
+BEFORE INSERT ON sla_tracking
+FOR EACH ROW
+BEGIN
+  IF :NEW.sla_id IS NULL THEN
+    SELECT sla_seq.NEXTVAL INTO :NEW.sla_id FROM dual;
+  END IF;
+END;
+/
